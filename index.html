@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NEXUS — Commerce Control</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="grid-bg" aria-hidden="true"></div>
+<div class="scan-line" aria-hidden="true"></div>
+
+<!-- ===================== LOGIN VIEW ===================== -->
+<section id="view-login" class="auth-view active">
+  <div class="auth-card">
+    <span class="corner corner-tl"></span>
+    <span class="corner corner-tr"></span>
+    <span class="corner corner-bl"></span>
+    <span class="corner corner-br"></span>
+
+    <div class="auth-brand">
+      <span class="brand-mark"></span>
+      <h1>NEXUS</h1>
+    </div>
+    <p class="auth-sub">Commerce control, authenticated.</p>
+
+    <form id="login-form" novalidate>
+      <label class="field">
+        <span>Username</span>
+        <input type="text" id="login-username" autocomplete="username" required />
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input type="password" id="login-password" autocomplete="current-password" required />
+      </label>
+
+      <div id="login-msg" class="form-msg" role="status"></div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="login-submit">
+        <span>Sign in</span>
+      </button>
+    </form>
+
+    <p class="auth-switch">No account yet? <a href="#" id="show-register">Create one</a></p>
+  </div>
+</section>
+
+<!-- ===================== REGISTER VIEW ===================== -->
+<section id="view-register" class="auth-view">
+  <div class="auth-card">
+    <span class="corner corner-tl"></span>
+    <span class="corner corner-tr"></span>
+    <span class="corner corner-bl"></span>
+    <span class="corner corner-br"></span>
+
+    <div class="auth-brand">
+      <span class="brand-mark"></span>
+      <h1>NEXUS</h1>
+    </div>
+    <p class="auth-sub">Set up access to the control panel.</p>
+
+    <form id="register-form" novalidate>
+      <label class="field">
+        <span>Username</span>
+        <input type="text" id="register-username" autocomplete="username" required />
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input type="password" id="register-password" autocomplete="new-password" required />
+      </label>
+      <label class="field">
+        <span>Confirm password</span>
+        <input type="password" id="register-password-confirm" autocomplete="new-password" required />
+      </label>
+
+      <div id="register-msg" class="form-msg" role="status"></div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="register-submit">
+        <span>Create account</span>
+      </button>
+    </form>
+
+    <p class="auth-switch">Already registered? <a href="#" id="show-login">Sign in</a></p>
+  </div>
+</section>
+
+<!-- ===================== DASHBOARD VIEW ===================== -->
+<section id="view-dashboard" class="dashboard">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-mark"></span>
+      <span>NEXUS</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-tip="Live overview">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        <span>Overview</span>
+      </a>
+      <a href="#" class="nav-item" data-tip="Inventory feed">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 8V21H3V8"/><path d="M1 3h22v5H1z"/><path d="M10 12h4"/></svg>
+        <span>Inventory</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-status">
+      <span class="status-dot"></span>
+      <span>System nominal</span>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-title">
+        <h2>Overview</h2>
+        <p id="date-today"></p>
+      </div>
+      <div class="topbar-user">
+        <span class="user-chip">
+          <span class="user-dot"></span>
+          <span id="user-display">—</span>
+        </span>
+        <button id="logout-btn" class="btn btn-ghost">Log out</button>
+      </div>
+    </header>
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-label">Total entries</span>
+        <span class="stat-value" id="stat-total">0</span>
+      </div>
+      <div class="stat-card stat-accent-magenta">
+        <span class="stat-label">Avg. urgency</span>
+        <span class="stat-value" id="stat-avg">0.0</span>
+      </div>
+      <div class="stat-card stat-accent-violet">
+        <span class="stat-label">Peak urgency</span>
+        <span class="stat-value" id="stat-peak">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Last added</span>
+        <span class="stat-value stat-value-sm" id="stat-last">—</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h3>Inventory feed</h3>
+        <button id="add-item-btn" class="btn btn-accent">+ New entry</button>
+      </div>
+
+      <div id="add-item-form-wrap" class="add-form hidden">
+        <form id="add-item-form" novalidate>
+          <input type="text" id="new-item-name" placeholder="Item name" required />
+          <input type="number" id="new-item-score" placeholder="Urgency (1–10)" min="1" max="10" required />
+          <button type="submit" class="btn btn-primary">Add</button>
+          <button type="button" id="cancel-add" class="btn btn-ghost">Cancel</button>
+        </form>
+      </div>
+
+      <div id="table-msg" class="form-msg"></div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Item</th>
+              <th>Urgency</th>
+              <th>Added by</th>
+              <th>Timestamp</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="items-body"></tbody>
+        </table>
+      </div>
+
+      <p id="empty-state" class="empty-state hidden">No inventory yet. Add your first entry to see it here.</p>
+      <p id="loading-state" class="loading-state hidden">Loading inventory…</p>
+    </div>
+  </div>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
